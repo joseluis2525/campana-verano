@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaña de Protección Solar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="phone-wrapper">
+        <div class="video-container">
+            <video id="bg-video" playsinline muted loop>
+                <source src="verano1.mp4" type="video/mp4">
+            </video>
+            <div class="overlay"></div>
+        </div>
+
+        <div id="text-container" class="text-container"></div>
+
+        <div id="cta-container" class="cta-container">
+            <a id="cta-btn" href="#" class="cta-button">Ver Más</a>
+        </div>
+
+        <div class="audio-controls">
+            <button id="toggle-sound">🔇</button>
+        </div>
+    </div>
+
+    <!-- Background music -->
+    <audio id="bg-music" loop>
+        <source src="verano.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

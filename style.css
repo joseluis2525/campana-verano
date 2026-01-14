@@ -1,0 +1,222 @@
+:root {
+    --primary-color: #ffffff;
+    --accent-color: #ffd700;
+    /* Gold/Yellow for emphasis */
+    --shadow-color: rgba(0, 0, 0, 0.9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Cinzel', serif;
+    background-color: #111;
+    /* Dark outer background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Phone Container (9:16) */
+.phone-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 56.25vh;
+    /* Force 9:16 Aspect Ratio based on height */
+    background: #000;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+/* On actual mobile devices, fill screen */
+@media (max-width: 600px) {
+    .phone-wrapper {
+        max-width: 100%;
+    }
+}
+
+.video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, 0.6) 100%);
+    pointer-events: none;
+}
+
+.text-container {
+    position: absolute;
+    top: 45%;
+    /* Slightly higher to avoid controls */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    width: 90%;
+    text-align: center;
+    color: var(--primary-color);
+    text-shadow: 0 2px 15px var(--shadow-color);
+    pointer-events: none;
+}
+
+.campaign-text {
+    font-size: 2.5rem;
+    /* Slightly smaller for mobile layout fit */
+    font-weight: 800;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-align: center;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+/* --- ANIMATIONS --- */
+
+/* 1. Impact Zoom (Quick aggressive zoom in) */
+.anim-impact {
+    animation: impactZoom 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes impactZoom {
+    0% {
+        opacity: 0;
+        transform: scale(3);
+        filter: blur(5px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0px);
+    }
+}
+
+/* 2. Slide Reveal (Upwards) */
+.anim-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+@keyframes slideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 3. Cinema Fade (Tracking expands) */
+.anim-cinema {
+    animation: cinemaFade 1.5s ease-in-out forwards;
+}
+
+@keyframes cinemaFade {
+    0% {
+        opacity: 0;
+        letter-spacing: -2px;
+        filter: blur(4px);
+    }
+
+    100% {
+        opacity: 1;
+        letter-spacing: 2px;
+        filter: blur(0);
+    }
+}
+
+/* CTA */
+.cta-container {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    width: 80%;
+    opacity: 0;
+    transition: opacity 0.5s;
+    text-align: center;
+}
+
+.cta-container.visible {
+    opacity: 1;
+}
+
+.cta-button {
+    display: block;
+    width: 100%;
+    background: var(--accent-color);
+    color: #000;
+    padding: 16px 0;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 50px;
+    /* Pill shape */
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Audio Control (Small simplified icon) */
+.audio-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 30;
+}
+
+#toggle-sound {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: white;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
