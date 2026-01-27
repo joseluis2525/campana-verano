@@ -9,13 +9,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Script updated: Cancer Prevention & Impactful Stats
     // Times based on reading speed and impact
     const script = [
-        { start: 0.5, end: 3.0, text: "Sabías que...", anim: 'anim-cinema' },
-        { start: 3.5, end: 7.0, text: "El cáncer de piel es el más común", anim: 'anim-slide-up' },
-        { start: 7.5, end: 11.0, text: "1 de cada 5 personas lo tendrá", anim: 'anim-impact' },
-        { start: 11.5, end: 15.0, text: "El daño solar es IRREVERSIBLE", anim: 'anim-slide-up' },
-        { start: 15.5, end: 19.5, text: "Pero el 90% es PREVENIBLE", anim: 'anim-cinema' },
-        { start: 20.0, end: 23.0, text: "No arriesgues tu vida", anim: 'anim-slide-up' },
-        { start: 23.5, end: 28.0, text: "USA BLOQUEADOR SPF 50+", anim: 'anim-impact' },
+        { start: 0.5, end: 3.5, text: "Sabías que...", anim: 'anim-cinema' },
+        { start: 4.0, end: 8.0, text: "El cáncer de piel es el más común", anim: 'anim-slide-up' },
+        { start: 8.5, end: 13.5, text: "1 de cada 5 personas lo tendrá", anim: 'anim-impact' },
+        { start: 14.0, end: 19.0, text: "El daño solar es IRREVERSIBLE", anim: 'anim-slide-up' },
+        { start: 19.5, end: 25.5, text: "Pero el 90% es PREVENIBLE", anim: 'anim-cinema' },
+        { start: 26.0, end: 30.0, text: "No arriesgues tu vida", anim: 'anim-slide-up' },
+        { start: 30.5, end: 38.0, text: "USA BLOQUEADOR SPF 50+", anim: 'anim-impact' },
     ];
 
     let isMuted = false;
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // --- SCRIPT LOGIC based on totalTime ---
 
         // Check for End of Script
-        if (totalTime > 28.0 && !hasEnded) {
+        if (totalTime > 38.0 && !hasEnded) {
             hasEnded = true;
             ctaContainer.classList.add('visible');
             logoImg.classList.add('visible');
