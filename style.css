@@ -93,30 +93,29 @@ html {
     will-change: transform, opacity;
 }
 
-/* Product Image */
-.product-img {
+/* Logo Image */
+.logo-img {
     position: absolute;
-    top: 50%;
-    /* Pure center vertically */
-    left: 60%;
-    /* Shifted right (50 -> 60) */
-    transform: translate(-50%, -50%) scale(0.8);
-    width: 120%;
-    /* Even wider to overflow bounds if needed */
-    max-height: 70%;
-    /* Massive vertical presence */
+    top: 5%;
+    right: 5%;
+    /* Top Right corner */
+    left: auto;
+    width: 30%;
+    /* Much smaller, icon size */
+    max-height: 20%;
     object-fit: contain;
-    z-index: 12;
+    z-index: 50;
+    /* Above everything */
     opacity: 0;
     transition: all 1s ease-out;
-    filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.4));
-    /* Golden glow for prominence */
+    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.6));
+    mix-blend-mode: screen;
+    /* Makes black background transparent! */
 }
 
-.product-img.visible {
+.logo-img.visible {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1.4);
-    /* Huge pop */
+    transform: scale(1);
 }
 
 /* --- ANIMATIONS --- */

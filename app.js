@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const textContainer = document.getElementById('text-container');
     const toggleSoundBtn = document.getElementById('toggle-sound');
     const ctaContainer = document.getElementById('cta-container');
-    const productImg = document.getElementById('product-img');
+    const logoImg = document.getElementById('logo-img');
 
     // Script updated: Cancer Prevention & Impactful Stats
     // Times based on reading speed and impact
@@ -18,10 +18,33 @@ document.addEventListener('DOMContentLoaded', () => {
         { start: 23.5, end: 28.0, text: "USA BLOQUEADOR SPF 50+", anim: 'anim-impact' },
     ];
 
-    let isMuted = true;
+    let isMuted = false;
     let totalTime = 0;
     let lastVideoTime = 0;
     let hasEnded = false;
+
+    // Attempt Auto-Play
+    toggleSoundBtn.innerText = "🔊"; // Assume success first
+    video.muted = false;
+
+    // Modern browsers block unmuted autoplay. We try, but catch the error.
+    const startPlay = async () => {
+        try {
+            await video.play();
+            audio.volume = 0.5;
+            await audio.play();
+            console.log("Auto-play with sound successful");
+        } catch (err) {
+            console.log("Auto-play blocked, muting...", err);
+            // Fallback: Play Muted
+            video.muted = true;
+            isMuted = true;
+            toggleSoundBtn.innerText = "🔇";
+            await video.play();
+            // Audio will wait for interaction
+        }
+    };
+    startPlay();
 
     // Audio Toggle Logic
     toggleSoundBtn.addEventListener('click', () => {
@@ -29,8 +52,10 @@ document.addEventListener('DOMContentLoaded', () => {
         video.muted = isMuted;
         if (!isMuted) {
             video.play();
-            audio.volume = 0.5;
-            audio.play().catch(e => console.log("Audio needed interaction", e));
+            if (audio.paused) {
+                audio.volume = 0.5;
+                audio.play();
+            }
             toggleSoundBtn.innerText = "🔊";
         } else {
             audio.pause();
@@ -39,8 +64,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.body.addEventListener('click', () => {
-        if (video.paused || isMuted) {
+        // Force unmute on any interaction if still muted
+        if (isMuted || video.paused) {
+            video.muted = false;
+            isMuted = false;
             video.play();
+            audio.volume = 0.5;
+            audio.play().catch(e => console.log("Audio play error", e));
+            toggleSoundBtn.innerText = "🔊";
         }
     }, { once: true });
 
@@ -58,9 +89,11 @@ document.addEventListener('DOMContentLoaded', () => {
             // But safely, let's just ignore the reset jump and treat it as small increment or fetch duration
             // Approximate partial frame:
             dt = 0.05; // Fallback smoothness or:
-            if (video.duration) {
-                dt = (video.duration - lastVideoTime) + currentVideoTime;
-            }
+            // Reset state for new loop
+            hasEnded = false;
+            ctaContainer.classList.remove('visible');
+            logoImg.classList.remove('visible'); // Remove visible class on loop reset
+            textContainer.innerHTML = ''; // Clear text on loop reset
         }
 
         // Avoid huge jumps (in case of tab switching lag)
@@ -79,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (totalTime > 28.0 && !hasEnded) {
             hasEnded = true;
             ctaContainer.classList.add('visible');
-            productImg.classList.add('visible');
+            logoImg.classList.add('visible');
             textContainer.innerHTML = '';
             // Optional: Pause video or keep looping? User said "words continue" so maybe loop video is fine.
         }
