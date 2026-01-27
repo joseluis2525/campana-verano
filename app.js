@@ -4,18 +4,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const textContainer = document.getElementById('text-container');
     const toggleSoundBtn = document.getElementById('toggle-sound');
     const ctaContainer = document.getElementById('cta-container');
+    const productImg = document.getElementById('product-img');
 
-    // Script expanded for more impact as requested
-    // Format: start (s), end (s), text, animation-class
-    // Note: Times are now "Total Campaign Time", not video time
+    // Script updated: Cancer Prevention & Impactful Stats
+    // Times based on reading speed and impact
     const script = [
-        { start: 0.5, end: 3.5, text: "Este Verano...", anim: 'anim-cinema' },
-        { start: 4.0, end: 7.0, text: "Tu piel tiene memoria", anim: 'anim-slide-up' },
-        { start: 7.5, end: 11.5, text: "El 90% del daño solar", anim: 'anim-slide-up' },
-        { start: 12.0, end: 15.0, text: "ES ACUMULATIVO", anim: 'anim-impact' },
-        { start: 15.5, end: 18.5, text: "No dejes que una quemadura", anim: 'anim-cinema' },
-        { start: 19.0, end: 22.0, text: "Marque tu futuro", anim: 'anim-slide-up' },
-        { start: 22.5, end: 26.0, text: "USA BLOQUEADOR SPF 50+", anim: 'anim-impact' },
+        { start: 0.5, end: 3.0, text: "Sabías que...", anim: 'anim-cinema' },
+        { start: 3.5, end: 7.0, text: "El cáncer de piel es el más común", anim: 'anim-slide-up' },
+        { start: 7.5, end: 11.0, text: "1 de cada 5 personas lo tendrá", anim: 'anim-impact' },
+        { start: 11.5, end: 15.0, text: "El daño solar es IRREVERSIBLE", anim: 'anim-slide-up' },
+        { start: 15.5, end: 19.5, text: "Pero el 90% es PREVENIBLE", anim: 'anim-cinema' },
+        { start: 20.0, end: 23.0, text: "No arriesgues tu vida", anim: 'anim-slide-up' },
+        { start: 23.5, end: 28.0, text: "USA BLOQUEADOR SPF 50+", anim: 'anim-impact' },
     ];
 
     let isMuted = true;
@@ -76,9 +76,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // --- SCRIPT LOGIC based on totalTime ---
 
         // Check for End of Script
-        if (totalTime > 27.0 && !hasEnded) {
+        if (totalTime > 28.0 && !hasEnded) {
             hasEnded = true;
             ctaContainer.classList.add('visible');
+            productImg.classList.add('visible');
+            textContainer.innerHTML = '';
             // Optional: Pause video or keep looping? User said "words continue" so maybe loop video is fine.
         }
 

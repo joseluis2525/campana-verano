@@ -93,6 +93,32 @@ html {
     will-change: transform, opacity;
 }
 
+/* Product Image */
+.product-img {
+    position: absolute;
+    top: 50%;
+    /* Pure center vertically */
+    left: 60%;
+    /* Shifted right (50 -> 60) */
+    transform: translate(-50%, -50%) scale(0.8);
+    width: 120%;
+    /* Even wider to overflow bounds if needed */
+    max-height: 70%;
+    /* Massive vertical presence */
+    object-fit: contain;
+    z-index: 12;
+    opacity: 0;
+    transition: all 1s ease-out;
+    filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.4));
+    /* Golden glow for prominence */
+}
+
+.product-img.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.4);
+    /* Huge pop */
+}
+
 /* --- ANIMATIONS --- */
 
 /* 1. Impact Zoom (Quick aggressive zoom in) */
